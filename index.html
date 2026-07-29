@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kolhapuri Waffle — Fresh Waffles in Kolhapur</title>
+<meta name="description" content="Freshly made waffles layered with chocolate, fruit and crunch in Kolhapur. Browse the full menu, read our story, and find directions to The Kolhapuri Waffle.">
+<meta name="theme-color" content="#FFF8ED">
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Kolhapuri Waffle">
+<meta property="og:title" content="The Kolhapuri Waffle — Fresh Waffles in Kolhapur">
+<meta property="og:description" content="Freshly made waffles layered with chocolate, fruit and crunch—ready when the craving hits. See the menu and visit us in Kolhapur.">
+<meta property="og:image" content="assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Kolhapuri Waffle — Fresh Waffles in Kolhapur">
+<meta name="twitter:description" content="Freshly made waffles layered with chocolate, fruit and crunch—ready when the craving hits.">
+<meta name="twitter:image" content="assets/images/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "The Kolhapuri Waffle",
+  "image": [
+    "assets/images/hero.jpg",
+    "assets/images/sig-oreo.jpg",
+    "assets/images/sig-kitkat.jpg"
+  ],
+  "telephone": "+91 92095 01414",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "KSBP Nature Park, Karveer",
+    "addressLocality": "Kolhapur",
+    "addressRegion": "Maharashtra",
+    "postalCode": "416004",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "18:00",
+      "closes": "23:00"
+    }
+  ],
+  "menu": "https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478"
+}
+</script>
+
+<style>
+/* ============ Reset & base ============ */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;}
+img,picture{max-width:100%;display:block;}
+button{font:inherit;background:none;border:0;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4,p,dl,dd,dt,figure,blockquote,table{margin:0;}
+table{border-collapse:collapse;width:100%;}
+:focus{outline:none;}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--espresso);border-radius:1px;}
+
+/* ============ Design tokens ============ */
+:root{
+  --paper:#FFF8ED;
+  --espresso:#572C00;
+  --cocoa:#6F5C52;
+  --biscuit:#E7D6C4;
+  --tamarind:#C6512B;
+  --tamarind-ink:#FFFFFF;
+  --gold:#C97A1B;
+  --line: rgba(87,44,0,.16);
+  --line-soft: rgba(87,44,0,.08);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --content-max:1440px;
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --header-h:76px;
+  --cols:4;
+  --sig-progress:0;
+  --scroll-progress:0;
+  --about-shift:0px;
+}
+@media(min-width:768px){:root{--cols:8;}}
+@media(min-width:1024px){:root{--cols:12;--header-h:84px;}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--espresso);
+  font-size:1rem;
+  line-height:1.65;
+  position:relative;
+}
+/* faint fixed waffle-grid texture reinforcing the structural motif */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:.5;
+}
+main,header,footer{position:relative;z-index:1;}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+.skip-link{
+  position:fixed;top:-100px;left:1rem;z-index:200;
+  background:var(--espresso);color:#fff;padding:.75rem 1.25rem;
+  font-weight:600;border-radius:2px;transition:top .2s ease;
+}
+.skip-link:focus{top:1rem;}
+
+.wrap{max-width:var(--content-max);margin-inline:auto;padding-inline:var(--gutter);}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1rem,2.5vw,2rem);}
+
+section{scroll-margin-top:calc(var(--header-h) + 12px);}
+
+/* ============ Typography ============ */
+.eyebrow{
+  font-family:var(--font-body);font-weight:700;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa);margin:0 0 .75rem;
+}
+h1,h2,h3{font-family:var(--font-display);color:var(--espresso);font-weight:600;}
+h2{font-size:clamp(2.25rem,4.5vw,4.25rem);line-height:1;letter-spacing:-.01em;}
+h3{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.2;}
+.lede{font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.5;color:var(--cocoa);}
+.measure{max-width:38em;}
+.tnum{font-variant-numeric:tabular-nums;}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:var(--font-body);font-weight:600;font-size:.95rem;
+  padding:.85em 1.5em;min-height:44px;border-radius:2px;border:1.5px solid transparent;
+  transition:transform .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn--accent{background:var(--tamarind);color:var(--tamarind-ink);}
+.btn--accent:hover{background:#a8431f;}
+.btn--ghost{border-color:var(--espresso);color:var(--espresso);}
+.btn--ghost:hover{background:var(--espresso);color:var(--paper);}
+.btn--outline{border-color:var(--line);color:var(--espresso);}
+.btn--outline:hover{border-color:var(--espresso);}
+.btn--sm{padding:.6em 1.1em;font-size:.85rem;}
+
+/* ============ Scroll progress "syrup line" ============ */
+.scroll-progress{
+  position:fixed;top:0;right:0;width:3px;height:100vh;z-index:80;
+  background:var(--line-soft);pointer-events:none;
+}
+.scroll-progress__fill{
+  display:block;width:100%;height:calc(var(--scroll-progress) * 100%);
+  background:var(--tamarind);transform-origin:top;
+}
+@media(max-width:767px){.scroll-progress{display:none;}}
+
+/* ============ Header ============ */
+.site-header{
+  position:sticky;top:0;z-index:100;background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.site-header__bar{
+  max-width:var(--content-max);margin-inline:auto;padding-inline:var(--gutter);
+  min-height:var(--header-h);display:flex;flex-wrap:wrap;align-items:center;
+  gap:0 1.5rem;padding-block:.5rem;
+}
+.brand{display:flex;align-items:center;flex-shrink:0;order:1;}
+.brand__logo{height:52px;width:auto;}
+@media(min-width:1024px){.brand__logo{height:58px;}}
+
+.primary-nav{display:none;order:3;flex-basis:100%;}
+.primary-nav ul{display:flex;flex-direction:column;gap:0;}
+.primary-nav a{
+  display:block;padding:1rem 0;font-weight:600;font-size:1rem;
+  border-bottom:1px solid var(--line-soft);
+}
+.primary-nav a[aria-current="location"]{color:var(--tamarind);}
+
+.site-header__actions{display:flex;align-items:center;gap:.6rem;order:2;margin-left:auto;}
+
+.nav-toggle{
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.nav-toggle__icon,.nav-toggle__icon::before,.nav-toggle__icon::after{
+  content:"";display:block;width:22px;height:2px;background:var(--espresso);
+  position:relative;transition:transform .2s ease, opacity .2s ease;
+}
+.nav-toggle__icon::before{position:absolute;top:-7px;}
+.nav-toggle__icon::after{position:absolute;top:7px;}
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon{background:transparent;}
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon::before{top:0;transform:rotate(45deg);}
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon::after{top:0;transform:rotate(-45deg);}
+
+#primaryNav{
+  background:var(--paper);border-bottom:1px solid var(--line);
+  width:100%;
+}
+#primaryNav.is-open{display:block;}
+#primaryNav .wrap{padding-block:.25rem;}
+
+@media(min-width:901px){
+  .site-header__bar{flex-wrap:nowrap;}
+  .nav-toggle{display:none;}
+  #primaryNav{
+    display:block !important;order:2;flex-basis:auto;
+    position:static;border-bottom:0;background:transparent;width:auto;
+  }
+  .site-header__actions{order:3;}
+  #primaryNav .wrap{padding-inline:0;max-width:none;}
+  #primaryNav ul{flex-direction:row;gap:2rem;align-items:baseline;}
+  #primaryNav a{padding:0;border-bottom:0;position:relative;}
+  #primaryNav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+    background:var(--tamarind);transform:scaleX(0);transform-origin:left;
+    transition:transform .2s ease;
+  }
+  #primaryNav a:hover::after,#primaryNav a[aria-current="location"]::after{transform:scaleX(1);}
+}
+
+/* ============ Hero ============ */
+.hero{padding-block:clamp(2rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem);}
+.hero__grid{display:grid;gap:2.5rem;}
+.hero__copy{display:flex;flex-direction:column;gap:1.5rem;order:1;}
+.hero__media{order:2;}
+.hero__heading{
+  font-size:clamp(3rem,7vw,6.5rem);line-height:.92;letter-spacing:-.015em;
+  font-weight:600;color:var(--espresso);
+}
+.hero__heading .line{display:block;overflow:hidden;}
+.hero__heading .line__inner{display:block;}
+html.js .hero__heading .line__inner{transform:translateY(115%);transition:transform .6s cubic-bezier(.22,.9,.3,1);}
+html.js .hero--revealed .hero__heading .line__inner{transform:translateY(0);}
+
+.hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem;}
+
+.hero__frame{
+  position:relative;aspect-ratio:4/5;max-height:78vh;overflow:hidden;
+  border:1px solid var(--line);background:var(--biscuit);
+}
+.hero__frame picture{display:block;width:100%;height:100%;}
+.hero__frame img{width:100%;height:100%;object-fit:cover;}
+.hero__mask{
+  position:absolute;inset:0;display:grid;
+  grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);
+  pointer-events:none;
+}
+.hero__mask .wcell{background:var(--paper);opacity:0;}
+html.js .hero__mask .wcell{opacity:1;transition:opacity .5s ease, transform .5s ease;}
+html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
+@media(prefers-reduced-motion:reduce){
+  html.js .hero__mask .wcell{opacity:0 !important;transition:none !important;transform:none !important;}
+  html.js .hero__heading .line__inner{transform:translateY(0) !important;transition:none !important;}
+}
+
+@media(min-width:1024px){
+  .hero__grid{grid-template-columns:repeat(12,1fr);align-items:center;}
+  .hero__copy{grid-column:1/6;order:1;}
+  .hero__media{grid-column:7/13;order:2;}
+  .hero__frame{max-height:82vh;}
+}
+
+/* ============ Signatures ============ */
+.signatures{padding-block:clamp(3rem,6vw,5.5rem) 0;}
+.signatures__head{margin-bottom:2rem;}
+.signatures__progress{
+  position:absolute;top:1rem;right:var(--gutter);z-index:5;
+  font-family:var(--font-body);font-weight:700;font-variant-numeric:tabular-nums;
+  color:var(--cocoa);letter-spacing:.04em;background:var(--paper);
+  border:1px solid var(--line);padding:.3em .7em;
+}
+
+.sig-stage{position:relative;}
+.sig-viewport{width:100%;position:relative;}
+.sig-track{
+  display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:.5rem var(--gutter) 2rem;
+  scrollbar-width:thin;
+}
+.sig-slide{
+  flex:0 0 min(78vw,420px);scroll-snap-align:center;
+}
+.sig-slide__frame{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--biscuit);
+  opacity:.62;transform:scale(.96);transform-origin:center;
+  transition:opacity .4s ease, transform .4s ease;
+}
+.sig-slide__frame picture{display:block;width:100%;height:100%;}
+.sig-slide__frame img{width:100%;height:100%;object-fit:cover;}
+.sig-slide.is-active .sig-slide__frame{opacity:1;transform:scale(1);}
+.sig-slide__info{padding-top:1rem;}
+.sig-slide__num{
+  display:block;font-family:var(--font-display);font-weight:600;font-size:1.1rem;
+  color:var(--cocoa);margin-bottom:.35rem;font-variant-numeric:tabular-nums;
+}
+.sig-slide__info h3{margin-bottom:.4rem;}
+.sig-slide__info p{color:var(--cocoa);font-size:.95rem;margin-bottom:.6rem;}
+.sig-slide__price{font-family:var(--font-body);font-weight:700;color:var(--espresso);font-variant-numeric:tabular-nums;}
+
+.sig-controls{display:flex;gap:.75rem;padding-inline:var(--gutter);margin-top:-1rem;margin-bottom:2rem;}
+.sig-controls button{
+  width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--espresso);
+  transition:border-color .15s ease, background-color .15s ease;
+}
+.sig-controls button:hover{border-color:var(--espresso);}
+
+@media(min-width:901px){
+  html.js.motion-ok .sig-stage.sig-pinned{height:calc(var(--sig-count,6) * 78vh);}
+  html.js.motion-ok .sig-stage.sig-pinned .sig-viewport{
+    position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));
+    overflow:hidden;display:flex;align-items:center;
+  }
+  html.js.motion-ok .sig-stage.sig-pinned .sig-track{
+    overflow:visible;padding:0 0 0 var(--gutter);
+    transform:translateX(calc(var(--sig-progress) * -1px));
+    will-change:transform;
+  }
+  html.js.motion-ok .sig-stage.sig-pinned .sig-slide{flex:0 0 min(50vw,640px);}
+  html.js.motion-ok .sig-stage.sig-pinned .sig-slide__frame{
+    aspect-ratio:auto;height:min(46vh,480px);opacity:.42;transform:scale(.9);
+  }
+  html.js.motion-ok .sig-stage.sig-pinned .sig-slide.is-active .sig-slide__frame{opacity:1;transform:scale(1);}
+  html.js.motion-ok .sig-stage.sig-pinned .sig-slide__info{padding-top:1.25rem;}
+  html.js.motion-ok .sig-stage.sig-pinned .sig-controls{display:none;}
+}
+
+/* ============ Menu ============ */
+.menu{padding-block:clamp(3rem,6vw,5.5rem);}
+.menu__head{margin-bottom:2rem;}
+.menu__filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 1rem;}
+.chip{
+  padding:.55em 1.1em;min-height:40px;border:1.5px solid var(--line);border-radius:999px;
+  font-weight:600;font-size:.85rem;color:var(--espresso);
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.chip:hover{border-color:var(--espresso);}
+.chip[aria-pressed="true"]{background:var(--espresso);border-color:var(--espresso);color:#fff;}
+.menu__count{color:var(--cocoa);font-size:.9rem;}
+
+.menu__categories{display:grid;gap:2.5rem;margin-top:2rem;}
+@media(min-width:1024px){.menu__categories{grid-template-columns:1fr 1fr;column-gap:3rem;}}
+
+.menu__category h3{
+  font-size:1.25rem;font-weight:700;font-family:var(--font-body);
+  text-transform:uppercase;letter-spacing:.06em;color:var(--tamarind);
+  border-bottom:2px solid var(--espresso);padding-bottom:.5rem;margin-bottom:.25rem;
+}
+.menu__category[hidden]{display:none;}
+.menu-table thead th{
+  text-align:left;font-size:.75rem;color:var(--cocoa);font-weight:600;
+  padding:.6rem 0 .35rem;text-transform:uppercase;letter-spacing:.06em;
+}
+.menu-table thead th:not(:first-child){text-align:right;}
+.menu-table tbody tr{border-top:1px solid var(--line-soft);}
+.menu-table tbody tr[hidden]{display:none;}
+.menu-table td{padding:.75rem 0;vertical-align:top;}
+.menu-table td:not(:first-child){text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;}
+.menu-item__name{font-weight:600;}
+.menu-item__desc{color:var(--cocoa);font-size:.88rem;margin-top:.15rem;}
+.menu-item__badge{
+  display:inline-block;margin-left:.5em;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--tamarind);color:#fff;padding:.15em .5em;border-radius:999px;
+  vertical-align:middle;
+}
+.menu__note{color:var(--cocoa);font-size:.9rem;margin-top:2.5rem;}
+.menu__cta{margin-top:1.25rem;}
+
+/* ============ About ============ */
+.about{padding-block:clamp(3rem,6vw,5.5rem);}
+.about__grid{display:grid;gap:2.5rem;}
+.about__figure{
+  border:1px solid var(--line);overflow:hidden;aspect-ratio:2/3;max-height:70vh;
+}
+.about__figure picture{display:block;width:100%;height:100%;}
+.about__figure img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--about-shift));}
+@media(prefers-reduced-motion:reduce){.about__figure img{transform:none !important;}}
+.about__copy{display:flex;flex-direction:column;gap:1.15rem;}
+.about__copy p{max-width:38em;}
+.pull-quote{
+  font-family:var(--font-display);font-style:italic;font-weight:500;
+  font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--espresso);
+  border-left:3px solid var(--tamarind);padding-left:1.25rem;margin-top:.5rem;line-height:1.35;
+}
+@media(min-width:1024px){
+  .about__grid{grid-template-columns:5fr 7fr;align-items:start;}
+  .about__figure{order:1;}
+  .about__copy{order:2;padding-top:1rem;}
+}
+
+/* ============ Visit ============ */
+.visit{padding-block:clamp(3rem,6vw,5.5rem);}
+.visit__grid{display:grid;gap:2.5rem;}
+.visit__details{display:grid;gap:1rem;margin:1.5rem 0 2rem;max-width:32em;}
+.visit__details > div{display:flex;gap:1.25rem;border-top:1px solid var(--line);padding-top:.75rem;}
+.visit__details dt{width:6em;flex-shrink:0;color:var(--cocoa);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;}
+.visit__details dd{font-weight:600;}
+.visit__details a{border-bottom:1px solid var(--line);}
+.visit__actions{display:flex;flex-wrap:wrap;gap:1rem;}
+.visit__disclaimer{color:var(--cocoa);font-size:.85rem;margin-top:1.5rem;max-width:38em;}
+.visit__panel{
+  border:1px solid var(--line);padding:2rem;display:flex;flex-direction:column;
+  justify-content:center;gap:1rem;background:var(--biscuit);
+  background-image:linear-gradient(to right, var(--line) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+.visit__panel p{font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.15;color:var(--espresso);}
+@media(min-width:1024px){
+  .visit__grid{grid-template-columns:7fr 5fr;}
+}
+
+/* ============ Footer ============ */
+.site-footer{background:var(--biscuit);border-top:1px solid var(--line);padding-block:3rem;margin-top:2rem;}
+.site-footer__inner{display:grid;gap:1.75rem;}
+.site-footer .brand__logo{height:44px;}
+.site-footer__tagline{font-family:var(--font-display);font-size:1.15rem;color:var(--espresso);}
+.site-footer nav ul{display:flex;flex-wrap:wrap;gap:1.25rem;}
+.site-footer nav a{font-weight:600;font-size:.92rem;border-bottom:1px solid transparent;}
+.site-footer nav a:hover{border-color:var(--espresso);}
+.site-footer__social{font-weight:600;font-size:.92rem;width:fit-content;border-bottom:1px solid var(--espresso);}
+.site-footer__legal{color:var(--espresso);font-size:.85rem;}
+@media(min-width:768px){
+  .site-footer__inner{grid-template-columns:auto 1fr auto;align-items:center;column-gap:2rem;row-gap:1.5rem;}
+  .site-footer__tagline{grid-column:2;}
+  .site-footer nav{grid-column:1/-1;}
+  .site-footer__social{grid-column:1;}
+  .site-footer__legal{grid-column:2/4;justify-self:end;}
+}
+
+/* ============ Misc responsive polish ============ */
+@media(max-width:400px){
+  .site-header__bar{gap:.75rem;}
+  .btn--sm{padding:.55em .85em;font-size:.8rem;}
+}
+</style>
+<noscript><style>
+  #primaryNav{display:block !important;}
+  .nav-toggle{display:none !important;}
+  .hero__mask{display:none !important;}
+</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__fill" id="scrollFill"></span></div>
+
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="brand" href="#top" aria-label="The Kolhapuri Waffle — home">
+      <picture>
+        <img class="brand__logo" src="assets/images/logo.png" alt="The Kolhapuri Waffle" width="313" height="320">
+      </picture>
+    </a>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+      <div class="wrap">
+        <ul>
+          <li><a href="#menu" data-nav-link>Menu</a></li>
+          <li><a href="#about" data-nav-link>Our Story</a></li>
+          <li><a href="#visit" data-nav-link>Visit</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--accent btn--sm" href="https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478" target="_blank" rel="noopener noreferrer">Order on Swiggy</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Waffle Shop • Kolhapur</p>
+        <h1 class="hero__heading">
+          <span class="line"><span class="line__inner">Hot waffles.</span></span>
+          <span class="line"><span class="line__inner">Deep pockets.</span></span>
+          <span class="line"><span class="line__inner">Serious chocolate.</span></span>
+        </h1>
+        <p class="lede measure">Freshly made waffles layered with chocolate, fruit and crunch—ready when the craving hits.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#menu">Explore the menu</a>
+          <a class="btn btn--ghost" id="heroDirections" href="https://www.google.com/maps/search/?api=1&amp;query=The+Kolhapuri+Waffle%2C+KSBP+Nature+Park%2C+Karveer%2C+Kolhapur%2C+Maharashtra+416004" target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="hero__frame" id="heroFrame">
+          <picture>
+            <source srcset="assets/images/hero.webp" type="image/webp">
+            <img src="assets/images/hero.jpg" width="1066" height="1600" alt="Overhead close-up of a fresh waffle on the iron, finished with almond slices and white chocolate drizzle." fetchpriority="high" decoding="async">
+          </picture>
+          <div class="hero__mask" id="heroMask" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SIGNATURES ===================== -->
+  <section class="signatures" id="signatures">
+    <div class="wrap signatures__head">
+      <div>
+        <p class="eyebrow">House Signatures</p>
+        <h2>Follow the craving.</h2>
+      </div>
+    </div>
+
+    <div class="sig-stage" id="sigStage">
+      <div class="sig-viewport" id="sigViewport">
+        <p class="signatures__progress tnum" id="sigProgress" aria-hidden="true">01 / 06</p>
+        <ul class="sig-track" id="sigTrack">
+
+          <li class="sig-slide" data-index="0">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-oreo.webp" type="image/webp">
+                <img src="assets/images/sig-oreo.jpg" width="853" height="1280" alt="Waffle squares topped with milk chocolate, crushed Oreo and a swirl of cream, plated with whole Oreo cookies." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">01</span>
+              <h3>Oreo Waffle</h3>
+              <p>Crisp waffle folded with crushed Oreo and a milk chocolate drizzle.</p>
+              <p class="sig-slide__price tnum">From ₹80</p>
+            </div>
+          </li>
+
+          <li class="sig-slide" data-index="1">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-kitkat.webp" type="image/webp">
+                <img src="assets/images/sig-kitkat.jpg" width="853" height="1280" alt="Waffle squares topped with a cream layer and chopped Kitkat pieces, drizzled with chocolate." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">02</span>
+              <h3>Kitkat Waffle</h3>
+              <p>Topped with a soft cream layer and generous chopped Kitkat.</p>
+              <p class="sig-slide__price tnum">From ₹80</p>
+            </div>
+          </li>
+
+          <li class="sig-slide" data-index="2">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-triple-choc.webp" type="image/webp">
+                <img src="assets/images/sig-triple-choc.jpg" width="843" height="1054" alt="A waffle bar on a stick, drizzled with dark, milk and white chocolate." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">03</span>
+              <h3>Triple Chocolate Waffle</h3>
+              <p>Dark, milk and white chocolate drizzled together on one warm waffle.</p>
+              <p class="sig-slide__price tnum">From ₹80</p>
+            </div>
+          </li>
+
+          <li class="sig-slide" data-index="3">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-choc-overload.webp" type="image/webp">
+                <img src="assets/images/sig-choc-overload.jpg" width="996" height="902" alt="A folded waffle wedge fully coated in milk chocolate with chocolate chunks, on a white plate." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">04</span>
+              <h3>Chocolate Overload</h3>
+              <p>Generously coated in milk chocolate and finished with chocolate chunks.</p>
+              <p class="sig-slide__price tnum">From ₹80</p>
+            </div>
+          </li>
+
+          <li class="sig-slide" data-index="4">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-almond.webp" type="image/webp">
+                <img src="assets/images/sig-almond.jpg" width="843" height="1054" alt="A waffle bar on a stick, topped with chocolate drizzle and toasted almond slices." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">05</span>
+              <h3>Crunchy Almond Waffle</h3>
+              <p>Milk chocolate drizzle finished with toasted almond flakes.</p>
+              <p class="sig-slide__price tnum">From ₹80</p>
+            </div>
+          </li>
+
+          <li class="sig-slide" data-index="5">
+            <div class="sig-slide__frame">
+              <picture>
+                <source srcset="assets/images/sig-pistachio-kunafa.webp" type="image/webp">
+                <img src="assets/images/sig-pistachio-kunafa.jpg" width="843" height="1054" alt="A hand holding a folded waffle topped with crushed pistachio and kunafa, in Kolhapuri Waffle packaging." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="sig-slide__info">
+              <span class="sig-slide__num tnum">06</span>
+              <h3>Pistachio Kunafa Waffle</h3>
+              <p>Folded waffle finished with crushed pistachio and a kunafa crust.</p>
+              <p class="sig-slide__price tnum">From ₹90</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+      <div class="sig-controls">
+        <button type="button" id="sigPrev" aria-label="Previous signature waffle">‹</button>
+        <button type="button" id="sigNext" aria-label="Next signature waffle">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENU ===================== -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu__head">
+        <p class="eyebrow">Full Menu</p>
+        <h2>Pick your craving.</h2>
+        <div class="menu__filters" role="group" aria-label="Filter menu by category">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="signature" aria-pressed="false">Signature</button>
+          <button type="button" class="chip" data-filter="chocolate" aria-pressed="false">Chocolate</button>
+          <button type="button" class="chip" data-filter="toppings" aria-pressed="false">Toppings</button>
+          <button type="button" class="chip" data-filter="nutella" aria-pressed="false">Nutella</button>
+          <button type="button" class="chip" data-filter="cakes" aria-pressed="false">Cakes</button>
+          <button type="button" class="chip" data-filter="beverages" aria-pressed="false">Beverages</button>
+        </div>
+        <p class="menu__count" id="menuCount" aria-live="polite">Showing all 28 items</p>
+      </div>
+
+      <div class="menu__categories" id="menuList">
+
+        <div class="menu__category" data-category="chocolate">
+          <h3>Chocolate</h3>
+          <table class="menu-table">
+            <thead><tr><th scope="col">Waffle</th><th scope="col">Single</th><th scope="col">Double</th></tr></thead>
+            <tbody>
+              <tr data-cats="chocolate"><td><span class="menu-item__name">Dark Chocolate Waffle</span><div class="menu-item__desc">Warm waffle finished with dark chocolate.</div></td><td class="tnum">₹60</td><td class="tnum">₹110</td></tr>
+              <tr data-cats="chocolate"><td><span class="menu-item__name">Milk Chocolate Waffle</span><div class="menu-item__desc">Warm waffle finished with milk chocolate.</div></td><td class="tnum">₹60</td><td class="tnum">₹110</td></tr>
+              <tr data-cats="chocolate"><td><span class="menu-item__name">White Chocolate Waffle</span><div class="menu-item__desc">Warm waffle finished with white chocolate.</div></td><td class="tnum">₹60</td><td class="tnum">₹110</td></tr>
+              <tr data-cats="chocolate"><td><span class="menu-item__name">Double Chocolate Waffle</span><span class="menu-item__desc"> (dark &amp; white)</span><div class="menu-item__desc">Dark and white chocolate layered on one waffle.</div></td><td class="tnum">₹70</td><td class="tnum">₹120</td></tr>
+              <tr data-cats="chocolate"><td><span class="menu-item__name">Double Chocolate Waffle</span><span class="menu-item__desc"> (milk &amp; white)</span><div class="menu-item__desc">Milk and white chocolate layered on one waffle.</div></td><td class="tnum">₹70</td><td class="tnum">₹120</td></tr>
+              <tr data-cats="chocolate signature"><td><span class="menu-item__name">Triple Chocolate Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Dark, milk and white chocolate together on one waffle.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="chocolate signature"><td><span class="menu-item__name">Chocolate Overload</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">A generous, fully coated finish of milk chocolate.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="menu__category" data-category="toppings">
+          <h3>Toppings &amp; Chocolate</h3>
+          <table class="menu-table">
+            <thead><tr><th scope="col">Waffle</th><th scope="col">Single</th><th scope="col">Double</th></tr></thead>
+            <tbody>
+              <tr data-cats="toppings signature"><td><span class="menu-item__name">Oreo Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Chocolate waffle loaded with crushed Oreo.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="toppings signature"><td><span class="menu-item__name">Kitkat Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Chocolate waffle topped with chopped Kitkat.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="toppings signature"><td><span class="menu-item__name">Crunchy Almond Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Chocolate waffle finished with toasted almond.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="toppings"><td><span class="menu-item__name">Strawberry Waffle</span><div class="menu-item__desc">Chocolate waffle finished with strawberry.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="toppings"><td><span class="menu-item__name">Blueberry Waffle</span><div class="menu-item__desc">Chocolate waffle finished with blueberry.</div></td><td class="tnum">₹80</td><td class="tnum">₹130</td></tr>
+              <tr data-cats="toppings"><td><span class="menu-item__name">Lotus Biscoff Waffle</span><div class="menu-item__desc">Chocolate waffle finished with Lotus Biscoff.</div></td><td class="tnum">₹90</td><td class="tnum">₹140</td></tr>
+              <tr data-cats="toppings signature"><td><span class="menu-item__name">Pistachio Kunafa Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Chocolate waffle finished with pistachio and kunafa.</div></td><td class="tnum">₹90</td><td class="tnum">₹140</td></tr>
+              <tr data-cats="toppings"><td><span class="menu-item__name">Cream &amp; Cookies Waffle</span><div class="menu-item__desc">Chocolate waffle finished with cream and crushed cookies.</div></td><td class="tnum">₹90</td><td class="tnum">₹140</td></tr>
+              <tr data-cats="toppings signature"><td><span class="menu-item__name">Kolhapuri Special Waffle</span><span class="menu-item__badge">Signature</span><div class="menu-item__desc">Our house special, fully loaded.</div></td><td class="tnum">₹100</td><td class="tnum">₹150</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="menu__category" data-category="nutella">
+          <h3>Nutella Waffles</h3>
+          <table class="menu-table">
+            <thead><tr><th scope="col">Waffle</th><th scope="col">Single</th><th scope="col">Double</th></tr></thead>
+            <tbody>
+              <tr data-cats="nutella"><td><span class="menu-item__name">Nutella Waffle</span><div class="menu-item__desc">Warm waffle finished with Nutella.</div></td><td class="tnum">₹90</td><td class="tnum">₹140</td></tr>
+              <tr data-cats="nutella"><td><span class="menu-item__name">Nutella with Kitkat</span><div class="menu-item__desc">Nutella waffle topped with chopped Kitkat.</div></td><td class="tnum">₹100</td><td class="tnum">₹150</td></tr>
+              <tr data-cats="nutella"><td><span class="menu-item__name">Nutella with Oreo</span><div class="menu-item__desc">Nutella waffle topped with crushed Oreo.</div></td><td class="tnum">₹100</td><td class="tnum">₹150</td></tr>
+              <tr data-cats="nutella"><td><span class="menu-item__name">Nutella with Almond</span><div class="menu-item__desc">Nutella waffle finished with toasted almond.</div></td><td class="tnum">₹100</td><td class="tnum">₹150</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="menu__category" data-category="cakes">
+          <h3>Waffle Cakes</h3>
+          <table class="menu-table">
+            <thead><tr><th scope="col">Cake</th><th scope="col">Single</th><th scope="col">Double</th></tr></thead>
+            <tbody>
+              <tr data-cats="cakes"><td><span class="menu-item__name">Cream &amp; Cookies Cake</span><div class="menu-item__desc">Layered waffle cake finished with cream and crushed cookies.</div></td><td class="tnum">₹280</td><td class="tnum">₹420</td></tr>
+              <tr data-cats="cakes"><td><span class="menu-item__name">Chocolate Overloaded Cake</span><div class="menu-item__desc">Layered waffle cake, fully coated in chocolate.</div></td><td class="tnum">₹280</td><td class="tnum">₹420</td></tr>
+              <tr data-cats="cakes"><td><span class="menu-item__name">Kitkat Waffle Cake</span><div class="menu-item__desc">Layered waffle cake topped with chopped Kitkat.</div></td><td class="tnum">₹280</td><td class="tnum">₹420</td></tr>
+              <tr data-cats="cakes"><td><span class="menu-item__name">Oreo Waffle Cake</span><div class="menu-item__desc">Layered waffle cake topped with crushed Oreo.</div></td><td class="tnum">₹280</td><td class="tnum">₹420</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="menu__category" data-category="beverages">
+          <h3>Beverages</h3>
+          <table class="menu-table">
+            <thead><tr><th scope="col">Drink</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr data-cats="beverages"><td><span class="menu-item__name">Cold Coffee</span><div class="menu-item__desc">Chilled coffee served with a scoop of ice-cream.</div></td><td class="tnum">₹60</td></tr>
+              <tr data-cats="beverages"><td><span class="menu-item__name">Chocolate Cold Coffee</span><div class="menu-item__desc">Chilled chocolate coffee served with a scoop of ice-cream.</div></td><td class="tnum">₹70</td></tr>
+              <tr data-cats="beverages"><td><span class="menu-item__name">Kitkat Shake</span><div class="menu-item__desc">Kitkat shake served with a scoop of ice-cream.</div></td><td class="tnum">₹80</td></tr>
+              <tr data-cats="beverages"><td><span class="menu-item__name">Oreo Shake</span><div class="menu-item__desc">Oreo shake served with a scoop of ice-cream.</div></td><td class="tnum">₹80</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <p class="menu__note">Add an ice-cream scoop to any waffle for ₹30. Prices may change. Check the ordering page for the latest menu.</p>
+      <div class="menu__cta">
+        <a class="btn btn--accent" href="https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478" target="_blank" rel="noopener noreferrer">Order on Swiggy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <figure class="about__figure" id="aboutFigure">
+        <picture>
+          <source srcset="assets/images/about.webp" type="image/webp">
+          <img src="assets/images/about.jpg" width="1000" height="1500" alt="A hand holding a Kolhapuri Waffle wrap topped with blue frosting and chocolate crumble, inside the shop." loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="about__copy">
+        <p class="eyebrow">Our Story</p>
+        <h2>Made in Kolhapur, made for cravings.</h2>
+        <p class="lede measure">Founded by two brothers, The Kolhapuri Waffle began with a simple mission: serve freshly baked, premium-quality waffles with unmatched taste and authenticity.</p>
+        <p class="measure">What started as a passion project has, over three years, grown into a fast-growing dessert brand loved by customers. Quality sits at the centre of that growth: every waffle is 100% oil-free and made strictly with pure fresh milk—no milk powder, no artificial shortcuts.</p>
+        <p class="measure">Rather than buying a commercial mixture, the signature waffle premix is prepared completely in-house, to keep the flavour consistent in every bite. Today the brand operates seven active outlets—five company-owned and two franchises—and continues to welcome new franchise partners as it grows.</p>
+        <blockquote class="pull-quote">"100% Oil-Free waffles made strictly with 100% pure fresh milk."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISIT ===================== -->
+  <section class="visit" id="visit">
+    <div class="wrap visit__grid">
+      <div class="visit__copy">
+        <p class="eyebrow">Visit</p>
+        <h2>Your next waffle is in Kolhapur.</h2>
+        <dl class="visit__details">
+          <div><dt>Address</dt><dd>KSBP Nature Park, Karveer, Kolhapur, Maharashtra 416004</dd></div>
+          <div><dt>Hours</dt><dd>Daily, 6:00 PM – 11:00 PM</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+919209501414" data-business-field="phoneHref">+91 92095 01414</a></dd></div>
+        </dl>
+        <div class="visit__actions">
+          <a class="btn btn--accent" id="directionsBtn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Kolhapuri+Waffle%2C+KSBP+Nature+Park%2C+Karveer%2C+Kolhapur%2C+Maharashtra+416004" target="_blank" rel="noopener noreferrer">Get directions</a>
+          <a class="btn btn--outline" href="tel:+919209501414">Call the shop</a>
+          <a class="btn btn--outline" href="https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478" target="_blank" rel="noopener noreferrer">Order on Swiggy</a>
+        </div>
+        <p class="visit__disclaimer">Hours and menu availability may change; call ahead for the latest information.</p>
+      </div>
+      <div class="visit__panel" aria-hidden="true">
+        <p>6&ndash;11<br>every evening.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <a class="brand" href="#top" aria-label="The Kolhapuri Waffle — home">
+      <img class="brand__logo" src="assets/images/logo.png" alt="The Kolhapuri Waffle" width="313" height="320">
+    </a>
+    <p class="site-footer__tagline">Fresh waffle cravings, served in Kolhapur.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="tel:+919209501414">Call</a></li>
+        <li><a href="https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478" target="_blank" rel="noopener noreferrer">Order</a></li>
+        <li><a href="#top" id="backToTop">Back to top</a></li>
+      </ul>
+    </nav>
+    <a class="site-footer__social" href="https://www.instagram.com/kolhapuri_waffle/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <p class="site-footer__legal">© <span id="currentYear">2026</span> The Kolhapuri Waffle.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var BUSINESS = {
+    name: "The Kolhapuri Waffle",
+    phoneDisplay: "+91 92095 01414",
+    phoneHref: "tel:+919209501414",
+    address: "KSBP Nature Park, Karveer, Kolhapur, Maharashtra 416004",
+    hours: "Daily, 6:00 PM – 11:00 PM",
+    swiggyUrl: "https://www.swiggy.com/city/kolhapur/the-kolhapuri-waffles-karveer-tarabai-park-rest872478",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Kolhapuri+Waffle%2C+KSBP+Nature+Park%2C+Karveer%2C+Kolhapur%2C+Maharashtra+416004",
+    instagramUrl: "https://www.instagram.com/kolhapuri_waffle/"
+  };
+
+  function prefersReducedMotion(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* ---------------- Mobile navigation ---------------- */
+  function initMobileNavigation(){
+    var toggle = document.getElementById("navToggle");
+    var nav = document.getElementById("primaryNav");
+    if (!toggle || !nav) return;
+
+    function isDesktop(){ return window.matchMedia("(min-width: 901px)").matches; }
+
+    function closeNav(returnFocus){
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) toggle.focus();
+    }
+    function openNav(){
+      nav.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+
+    toggle.addEventListener("click", function(){
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      if (expanded) closeNav(false); else openNav();
+    });
+
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true"){
+        closeNav(true);
+      }
+    });
+
+    nav.querySelectorAll("a[data-nav-link]").forEach(function(link){
+      link.addEventListener("click", function(){
+        if (!isDesktop()) closeNav(false);
+      });
+    });
+
+    var resizeTimer;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){
+        if (isDesktop()) closeNav(false);
+      }, 150);
+    });
+  }
+
+  /* ---------------- Hero reveal ---------------- */
+  function initHeroReveal(){
+    var hero = document.querySelector(".hero");
+    var mask = document.getElementById("heroMask");
+    if (!hero || !mask) return;
+
+    var cols = 5, rows = 5;
+    var cells = [];
+    for (var r = 0; r < rows; r++){
+      for (var c = 0; c < cols; c++){
+        var cell = document.createElement("div");
+        cell.className = "wcell";
+        var dist = Math.hypot(r - (rows - 1) / 2, c - (cols - 1) / 2);
+        cell.style.transitionDelay = (dist * 55) + "ms";
+        mask.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    if (prefersReducedMotion()){
+      hero.classList.add("hero--revealed");
+      mask.classList.add("is-revealed");
+      return;
+    }
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        hero.classList.add("hero--revealed");
+        mask.classList.add("is-revealed");
+      });
+    });
+  }
+
+  /* ---------------- Scroll progress (syrup line) ---------------- */
+  function initScrollProgress(){
+    var fill = document.getElementById("scrollFill");
+    if (!fill) return;
+    var ticking = false;
+
+    function update(){
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      doc.style.setProperty("--scroll-progress", progress.toFixed(4));
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function(){
+      if (!ticking){ requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    window.addEventListener("resize", function(){
+      if (!ticking){ requestAnimationFrame(update); ticking = true; }
+    });
+    update();
+  }
+
+  /* ---------------- Signature scroll story ---------------- */
+  function initSignatureStory(){
+    var section = document.getElementById("signatures");
+    var stage = document.getElementById("sigStage");
+    var track = document.getElementById("sigTrack");
+    var progressEl = document.getElementById("sigProgress");
+    var prevBtn = document.getElementById("sigPrev");
+    var nextBtn = document.getElementById("sigNext");
+    if (!section || !stage || !track) return;
+
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".sig-slide"));
+    var count = slides.length;
+    document.documentElement.style.setProperty("--sig-count", count);
+
+    function setActive(index){
+      index = Math.max(0, Math.min(count - 1, index));
+      slides.forEach(function(slide, i){
+        slide.classList.toggle("is-active", i === index);
+      });
+      if (progressEl){
+        var num = String(index + 1).padStart(2, "0");
+        var total = String(count).padStart(2, "0");
+        progressEl.textContent = num + " / " + total;
+      }
+      return index;
+    }
+
+    var currentIndex = setActive(0);
+    var pinned = false;
+    var ticking = false;
+
+    function mqDesktop(){ return window.matchMedia("(min-width: 901px)").matches; }
+
+    function updatePinned(){
+      var rect = stage.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var scrollable = rect.height - vh;
+      var progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+      var maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
+      document.documentElement.style.setProperty("--sig-progress", (progress * maxShift).toFixed(1));
+      currentIndex = setActive(Math.round(progress * (count - 1)));
+      ticking = false;
+    }
+
+    function updateNative(){
+      var trackRect = track.getBoundingClientRect();
+      var center = trackRect.left + trackRect.width / 2;
+      var closest = 0, closestDist = Infinity;
+      slides.forEach(function(slide, i){
+        var r = slide.getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - center);
+        if (d < closestDist){ closestDist = d; closest = i; }
+      });
+      currentIndex = setActive(closest);
+      ticking = false;
+    }
+
+    function onScrollWindow(){
+      if (!pinned) return;
+      if (!ticking){ requestAnimationFrame(updatePinned); ticking = true; }
+    }
+    function onScrollTrack(){
+      if (pinned) return;
+      if (!ticking){ requestAnimationFrame(updateNative); ticking = true; }
+    }
+
+    function applyMode(){
+      var shouldPin = mqDesktop() && !prefersReducedMotion();
+      document.documentElement.classList.toggle("motion-ok", !prefersReducedMotion());
+      stage.classList.toggle("sig-pinned", shouldPin);
+      pinned = shouldPin;
+      if (pinned){
+        updatePinned();
+      } else {
+        document.documentElement.style.setProperty("--sig-progress", 0);
+        updateNative();
+      }
+    }
+
+    window.addEventListener("scroll", onScrollWindow, { passive: true });
+    track.addEventListener("scroll", onScrollTrack, { passive: true });
+    window.addEventListener("resize", function(){
+      applyMode();
+      if (pinned) updatePinned(); else updateNative();
+    });
+
+    function step(dir){
+      if (pinned){
+        var vh = window.innerHeight;
+        var target = stage.offsetTop + (currentIndex + dir) / (count - 1) * (stage.offsetHeight - vh);
+        window.scrollTo({ top: target, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      } else {
+        var slide = slides[Math.max(0, Math.min(count - 1, currentIndex + dir))];
+        if (slide) slide.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", inline: "center", block: "nearest" });
+      }
+    }
+    if (prevBtn) prevBtn.addEventListener("click", function(){ step(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function(){ step(1); });
+
+    applyMode();
+    if (pinned) updatePinned(); else updateNative();
+  }
+
+  /* ---------------- Menu filters ---------------- */
+  function initMenuFilters(){
+    var chips = document.querySelectorAll(".chip[data-filter]");
+    var categories = document.querySelectorAll(".menu__category");
+    var countEl = document.getElementById("menuCount");
+    if (!chips.length) return;
+
+    function applyFilter(filter){
+      var visibleCount = 0;
+      categories.forEach(function(cat){
+        var rows = cat.querySelectorAll("tbody tr");
+        var catVisible = 0;
+        rows.forEach(function(row){
+          var cats = (row.getAttribute("data-cats") || "").split(" ");
+          var show = filter === "all" || cats.indexOf(filter) !== -1;
+          row.hidden = !show;
+          if (show){ catVisible++; visibleCount++; }
+        });
+        cat.hidden = catVisible === 0;
+      });
+      if (countEl){
+        countEl.textContent = filter === "all"
+          ? "Showing all " + visibleCount + " items"
+          : "Showing " + visibleCount + " item" + (visibleCount === 1 ? "" : "s");
+      }
+    }
+
+    chips.forEach(function(chip){
+      chip.addEventListener("click", function(){
+        chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+        applyFilter(chip.getAttribute("data-filter"));
+      });
+    });
+  }
+
+  /* ---------------- Section nav highlighting ---------------- */
+  function initSectionNavigation(){
+    var sections = ["top", "signatures", "menu", "about", "visit"]
+      .map(function(id){ return document.getElementById(id); })
+      .filter(Boolean);
+    var links = document.querySelectorAll("#primaryNav a[data-nav-link]");
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    var current = null;
+
+    function setCurrent(id){
+      if (id === current) return;
+      current = id;
+      links.forEach(function(link){
+        var match = link.getAttribute("href") === "#" + id;
+        if (match) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      if (id && id !== "top" && history.replaceState){
+        history.replaceState(null, "", "#" + id);
+      }
+    }
+
+    var observer = new IntersectionObserver(function(entries){
+      var visible = entries.filter(function(e){ return e.isIntersecting; });
+      if (visible.length){
+        visible.sort(function(a, b){ return b.intersectionRatio - a.intersectionRatio; });
+        setCurrent(visible[0].target.id);
+      }
+    }, { rootMargin: "-40% 0px -50% 0px", threshold: [0, .25, .5, .75, 1] });
+
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+
+  /* ---------------- About parallax ---------------- */
+  function initAboutParallax(){
+    if (prefersReducedMotion()) return;
+    var section = document.getElementById("about");
+    var figure = document.getElementById("aboutFigure");
+    if (!section || !figure || !("IntersectionObserver" in window)) return;
+
+    var active = false;
+    var ticking = false;
+
+    function update(){
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var progress = 1 - Math.min(1, Math.max(0, rect.top / vh));
+      var shift = (progress - 0.5) * 2 * 7;
+      document.documentElement.style.setProperty("--about-shift", shift.toFixed(2) + "px");
+      ticking = false;
+    }
+
+    function onScroll(){
+      if (!active) return;
+      if (!ticking){ requestAnimationFrame(update); ticking = true; }
+    }
+
+    new IntersectionObserver(function(entries){
+      active = entries[0].isIntersecting;
+      if (active) onScroll();
+    }, { threshold: 0 }).observe(section);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------------- Magnetic CTA ---------------- */
+  function initMagneticCTA(){
+    var btn = document.getElementById("directionsBtn");
+    if (!btn) return;
+    var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover || prefersReducedMotion()) return;
+
+    btn.addEventListener("mousemove", function(e){
+      var r = btn.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width / 2) * .12;
+      var y = (e.clientY - r.top - r.height / 2) * .3;
+      x = Math.max(-3, Math.min(3, x));
+      y = Math.max(-2, Math.min(2, y));
+      btn.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    });
+    btn.addEventListener("mouseleave", function(){
+      btn.style.transform = "";
+    });
+  }
+
+  /* ---------------- Current year ---------------- */
+  function initCurrentYear(){
+    var el = document.getElementById("currentYear");
+    if (el) el.textContent = new Date().getFullYear();
+  }
+
+  /* ---------------- Business data ---------------- */
+  function initBusinessData(){
+    document.querySelectorAll("[data-business-field]").forEach(function(el){
+      var field = el.getAttribute("data-business-field");
+      if (field === "phoneHref") el.setAttribute("href", BUSINESS.phoneHref);
+    });
+  }
+
+  function init(){
+    initMobileNavigation();
+    initHeroReveal();
+    initScrollProgress();
+    initSignatureStory();
+    initMenuFilters();
+    initSectionNavigation();
+    initAboutParallax();
+    initMagneticCTA();
+    initCurrentYear();
+    initBusinessData();
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
