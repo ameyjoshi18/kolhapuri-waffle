@@ -28,7 +28,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -88,6 +88,7 @@ table{border-collapse:collapse;width:100%;}
   --line-soft: rgba(87,44,0,.08);
   --font-display:'Fraunces',Georgia,'Times New Roman',serif;
   --font-body:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
   --content-max:1440px;
   --gutter:clamp(1.25rem,4vw,3rem);
   --header-h:76px;
@@ -108,7 +109,6 @@ body{
   line-height:1.65;
   position:relative;
 }
-/* faint fixed waffle-grid texture reinforcing the structural motif */
 body::before{
   content:"";
   position:fixed;
@@ -139,8 +139,8 @@ section{scroll-margin-top:calc(var(--header-h) + 12px);}
 
 /* ============ Typography ============ */
 .eyebrow{
-  font-family:var(--font-body);font-weight:700;font-size:.78rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa);margin:0 0 .75rem;
+  font-family:var(--font-mono);font-weight:600;font-size:.78rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--cocoa);margin:0 0 .75rem;
 }
 h1,h2,h3{font-family:var(--font-display);color:var(--espresso);font-weight:600;}
 h2{font-size:clamp(2.25rem,4.5vw,4.25rem);line-height:1;letter-spacing:-.01em;}
@@ -164,11 +164,13 @@ h3{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.2;}
 .btn--outline{border-color:var(--line);color:var(--espresso);}
 .btn--outline:hover{border-color:var(--espresso);}
 .btn--sm{padding:.6em 1.1em;font-size:.85rem;}
+.btn--onvideo{border-color:rgba(255,255,255,.7);color:#fff;}
+.btn--onvideo:hover{background:#fff;color:var(--espresso);border-color:#fff;}
 
 /* ============ Scroll progress "syrup line" ============ */
 .scroll-progress{
   position:fixed;top:0;right:0;width:3px;height:100vh;z-index:80;
-  background:var(--line-soft);pointer-events:none;
+  background:rgba(255,255,255,.25);pointer-events:none;
 }
 .scroll-progress__fill{
   display:block;width:100%;height:calc(var(--scroll-progress) * 100%);
@@ -187,8 +189,8 @@ h3{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.2;}
   gap:0 1.5rem;padding-block:.5rem;
 }
 .brand{display:flex;align-items:center;flex-shrink:0;order:1;}
-.brand__logo{height:52px;width:auto;}
-@media(min-width:1024px){.brand__logo{height:58px;}}
+.brand__logo{height:48px;width:auto;}
+@media(min-width:1024px){.brand__logo{height:54px;}}
 
 .primary-nav{display:none;order:3;flex-basis:100%;}
 .primary-nav ul{display:flex;flex-direction:column;gap:0;}
@@ -240,46 +242,74 @@ h3{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.2;}
   #primaryNav a:hover::after,#primaryNav a[aria-current="location"]::after{transform:scaleX(1);}
 }
 
-/* ============ Hero ============ */
-.hero{padding-block:clamp(2rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem);}
-.hero__grid{display:grid;gap:2.5rem;}
-.hero__copy{display:flex;flex-direction:column;gap:1.5rem;order:1;}
-.hero__media{order:2;}
+/* ============ Hero (full-bleed video) ============ */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;}
+.hero__media{position:absolute;inset:0;z-index:0;background:var(--espresso);}
+.hero__poster,.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero__video{opacity:0;transition:opacity .8s ease;}
+.hero__video.is-active{opacity:1;}
+.hero__scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(43,28,22,.94) 0%, rgba(43,28,22,.82) 32%, rgba(43,28,22,.28) 62%, rgba(43,28,22,0) 100%);
+}
+.hero__content{position:relative;z-index:1;width:100%;padding-block:clamp(3rem,10vh,5rem) clamp(2.25rem,6vh,3.5rem);}
+
+.hero__lockup{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.hero__rule{flex:1;height:1px;background:repeating-linear-gradient(to right, rgba(255,255,255,.55) 0 6px, transparent 6px 12px);}
+.hero__logo{height:56px;width:auto;flex-shrink:0;}
+
 .hero__heading{
-  font-size:clamp(3rem,7vw,6.5rem);line-height:.92;letter-spacing:-.015em;
-  font-weight:600;color:var(--espresso);
+  font-size:clamp(2.75rem,7vw,6.5rem);line-height:.94;letter-spacing:-.015em;
+  font-weight:600;color:#fff;
 }
 .hero__heading .line{display:block;overflow:hidden;}
 .hero__heading .line__inner{display:block;}
 html.js .hero__heading .line__inner{transform:translateY(115%);transition:transform .6s cubic-bezier(.22,.9,.3,1);}
 html.js .hero--revealed .hero__heading .line__inner{transform:translateY(0);}
 
-.hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem;}
+.hero__lede{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5;color:rgba(255,255,255,.88);margin-top:1rem;}
+.hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.75rem;}
 
-.hero__frame{
-  position:relative;aspect-ratio:4/5;max-height:78vh;overflow:hidden;
-  border:1px solid var(--line);background:var(--biscuit);
-}
-.hero__frame picture{display:block;width:100%;height:100%;}
-.hero__frame img{width:100%;height:100%;object-fit:cover;}
-.hero__mask{
-  position:absolute;inset:0;display:grid;
-  grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);
-  pointer-events:none;
-}
-.hero__mask .wcell{background:var(--paper);opacity:0;}
-html.js .hero__mask .wcell{opacity:1;transition:opacity .5s ease, transform .5s ease;}
-html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 @media(prefers-reduced-motion:reduce){
-  html.js .hero__mask .wcell{opacity:0 !important;transition:none !important;transform:none !important;}
   html.js .hero__heading .line__inner{transform:translateY(0) !important;transition:none !important;}
 }
+@media(max-width:600px){.hero{min-height:82vh;}}
 
-@media(min-width:1024px){
-  .hero__grid{grid-template-columns:repeat(12,1fr);align-items:center;}
-  .hero__copy{grid-column:1/6;order:1;}
-  .hero__media{grid-column:7/13;order:2;}
-  .hero__frame{max-height:82vh;}
+/* ============ Craving cycle ============ */
+.craving{position:relative;overflow:hidden;}
+.craving__stanza{
+  position:relative;padding-block:clamp(3rem,10vw,6.5rem);border-top:1px solid var(--line);
+  min-height:clamp(340px,36vw,460px);display:flex;align-items:center;
+}
+.craving__stanza:first-child{border-top:0;}
+.craving__row{position:relative;z-index:2;width:100%;}
+.craving__phrase{
+  font-family:var(--font-display);font-weight:600;color:var(--espresso);
+  font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08;max-width:17ch;
+}
+@media(max-width:600px){
+  .craving__phrase{font-size:clamp(1.5rem,7vw,2rem);max-width:22ch;line-height:1.15;}
+}
+.craving__peek{
+  position:absolute;top:50%;right:clamp(-2rem,2vw,2rem);
+  width:clamp(150px,24vw,300px);height:auto;aspect-ratio:4/5;object-fit:cover;
+  border:1px solid var(--line);z-index:1;background:var(--biscuit);
+  transform:translateY(-50%);opacity:1;
+}
+.craving__stanza--left .craving__peek{right:auto;left:clamp(-2rem,2vw,2rem);}
+html.js .craving__peek{
+  opacity:0;transform:translateY(-50%) translateX(36px) rotate(4deg);
+  transition:transform .7s cubic-bezier(.22,.9,.3,1), opacity .7s ease;
+}
+html.js .craving__stanza--left .craving__peek{transform:translateY(-50%) translateX(-36px) rotate(-4deg);}
+html.js .craving__stanza.is-in .craving__peek{opacity:1;transform:translateY(-50%) translateX(0) rotate(-2deg);}
+html.js .craving__stanza--left.is-in .craving__peek{transform:translateY(-50%) translateX(0) rotate(2deg);}
+@media(prefers-reduced-motion:reduce){
+  html.js .craving__peek{opacity:1 !important;transform:translateY(-50%) !important;transition:none !important;}
+}
+@media(max-width:767px){
+  .craving__peek{position:static;transform:none !important;opacity:1 !important;width:min(60vw,240px);margin-top:1.5rem;}
+  html.js .craving__peek{transition:none;}
 }
 
 /* ============ Signatures ============ */
@@ -287,7 +317,7 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 .signatures__head{margin-bottom:2rem;}
 .signatures__progress{
   position:absolute;top:1rem;right:var(--gutter);z-index:5;
-  font-family:var(--font-body);font-weight:700;font-variant-numeric:tabular-nums;
+  font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums;
   color:var(--cocoa);letter-spacing:.04em;background:var(--paper);
   border:1px solid var(--line);padding:.3em .7em;
 }
@@ -312,7 +342,7 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 .sig-slide.is-active .sig-slide__frame{opacity:1;transform:scale(1);}
 .sig-slide__info{padding-top:1rem;}
 .sig-slide__num{
-  display:block;font-family:var(--font-display);font-weight:600;font-size:1.1rem;
+  display:block;font-family:var(--font-mono);font-weight:600;font-size:1rem;
   color:var(--cocoa);margin-bottom:.35rem;font-variant-numeric:tabular-nums;
 }
 .sig-slide__info h3{margin-bottom:.4rem;}
@@ -388,15 +418,28 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 .menu__note{color:var(--cocoa);font-size:.9rem;margin-top:2.5rem;}
 .menu__cta{margin-top:1.25rem;}
 
-/* ============ About ============ */
+/* ============ About / Waffle Press process ============ */
 .about{padding-block:clamp(3rem,6vw,5.5rem);}
-.about__grid{display:grid;gap:2.5rem;}
-.about__figure{
-  border:1px solid var(--line);overflow:hidden;aspect-ratio:2/3;max-height:70vh;
+.about__grid{display:grid;gap:3.5rem;}
+.about__media{position:relative;}
+.about__figure--video{
+  position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--biscuit);
 }
-.about__figure picture{display:block;width:100%;height:100%;}
-.about__figure img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--about-shift));}
-@media(prefers-reduced-motion:reduce){.about__figure img{transform:none !important;}}
+.about__poster,.about__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.about__video{opacity:0;transition:opacity .6s ease;}
+.about__video.is-active{opacity:1;}
+.about__detail{
+  position:relative;margin-top:-3rem;margin-left:auto;width:56%;max-width:260px;
+  border:4px solid var(--paper);box-shadow:0 6px 18px rgba(43,28,22,.16);
+  aspect-ratio:2/3;overflow:hidden;clip-path:inset(0 0 0% 0);
+}
+.about__detail img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--about-shift));}
+html.js .about__detail{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.22,.9,.3,1);}
+html.js .about__detail.is-revealed{clip-path:inset(0 0 0% 0);}
+@media(prefers-reduced-motion:reduce){
+  .about__detail img{transform:none !important;}
+  html.js .about__detail{clip-path:inset(0 0 0% 0) !important;transition:none !important;}
+}
 .about__copy{display:flex;flex-direction:column;gap:1.15rem;}
 .about__copy p{max-width:38em;}
 .pull-quote{
@@ -406,8 +449,35 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 }
 @media(min-width:1024px){
   .about__grid{grid-template-columns:5fr 7fr;align-items:start;}
-  .about__figure{order:1;}
+  .about__media{order:1;}
   .about__copy{order:2;padding-top:1rem;}
+}
+
+/* ============ Gallery / photo collage ============ */
+.gallery{padding-block:clamp(3rem,6vw,5.5rem);overflow:hidden;}
+.gallery__head{margin-bottom:1rem;}
+.gallery__board{position:relative;height:64vh;min-height:460px;margin-top:1.5rem;}
+.gallery__card{
+  position:absolute;left:var(--x);top:var(--y);width:min(30vw,210px);
+  background:var(--paper);border:1px solid var(--line);padding:.5rem .5rem 2.4rem;
+  transform:rotate(var(--r));user-select:none;
+  box-shadow:0 2px 10px rgba(43,28,22,.08);
+}
+.gallery__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;}
+.gallery__card figcaption{
+  position:absolute;bottom:.55rem;left:.5rem;right:.5rem;font-family:var(--font-display);
+  font-size:.92rem;text-align:center;color:var(--espresso);
+}
+@media(pointer:fine) and (min-width:768px){
+  .gallery__card{cursor:grab;transition:box-shadow .2s ease;}
+  .gallery__card.is-dragging{cursor:grabbing;box-shadow:0 14px 30px rgba(43,28,22,.22);z-index:20;}
+}
+.gallery__hint{text-align:center;color:var(--cocoa);font-size:.82rem;margin-top:1rem;font-family:var(--font-mono);}
+.gallery__cta{text-align:center;margin-top:1.75rem;}
+@media(max-width:767px){
+  .gallery__board{height:auto;display:flex;flex-wrap:wrap;gap:1.75rem;justify-content:center;}
+  .gallery__card{position:static;width:min(42vw,190px);}
+  .gallery__hint{display:none;}
 }
 
 /* ============ Visit ============ */
@@ -435,7 +505,7 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 /* ============ Footer ============ */
 .site-footer{background:var(--biscuit);border-top:1px solid var(--line);padding-block:3rem;margin-top:2rem;}
 .site-footer__inner{display:grid;gap:1.75rem;}
-.site-footer .brand__logo{height:44px;}
+.site-footer .brand__logo{height:40px;}
 .site-footer__tagline{font-family:var(--font-display);font-size:1.15rem;color:var(--espresso);}
 .site-footer nav ul{display:flex;flex-wrap:wrap;gap:1.25rem;}
 .site-footer nav a{font-weight:600;font-size:.92rem;border-bottom:1px solid transparent;}
@@ -459,7 +529,10 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 <noscript><style>
   #primaryNav{display:block !important;}
   .nav-toggle{display:none !important;}
-  .hero__mask{display:none !important;}
+  .hero__video{display:none !important;}
+  .about__video{display:none !important;}
+  html .about__detail{clip-path:inset(0 0 0% 0) !important;}
+  html .craving__peek{opacity:1 !important;transform:translateY(-50%) !important;}
 </style></noscript>
 </head>
 <body>
@@ -470,9 +543,7 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 <header class="site-header">
   <div class="site-header__bar">
     <a class="brand" href="#top" aria-label="The Kolhapuri Waffle — home">
-      <picture>
-        <img class="brand__logo" src="assets/images/logo.png" alt="The Kolhapuri Waffle" width="313" height="320">
-      </picture>
+      <img class="brand__logo" src="assets/brand/kolhapuri-waffle-logo.svg" alt="The Kolhapuri Waffle" width="313" height="320">
     </a>
 
     <nav class="primary-nav" id="primaryNav" aria-label="Primary">
@@ -499,29 +570,54 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="top">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow">Waffle Shop • Kolhapur</p>
+    <div class="hero__media" id="heroMedia" data-video-region>
+      <img class="hero__poster" id="heroPoster" src="assets/decorative/street-waffle-poster.webp" width="1920" height="1080" alt="Warm, golden-lit counter with a freshly made waffle." fetchpriority="high" decoding="async">
+      <video class="hero__video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source data-src="assets/decorative/street-waffle.mp4" type="video/mp4">
+      </video>
+      <div class="hero__scrim" aria-hidden="true"></div>
+    </div>
+    <div class="hero__content">
+      <div class="wrap">
+        <div class="hero__lockup">
+          <span class="hero__rule" aria-hidden="true"></span>
+          <img class="hero__logo" src="assets/brand/kolhapuri-waffle-logo.svg" alt="" aria-hidden="true" width="313" height="320">
+          <span class="hero__rule" aria-hidden="true"></span>
+        </div>
+        <p class="eyebrow" style="color:rgba(255,255,255,.75)">Waffle Shop • Kolhapur</p>
         <h1 class="hero__heading">
           <span class="line"><span class="line__inner">Hot waffles.</span></span>
           <span class="line"><span class="line__inner">Deep pockets.</span></span>
           <span class="line"><span class="line__inner">Serious chocolate.</span></span>
         </h1>
-        <p class="lede measure">Freshly made waffles layered with chocolate, fruit and crunch—ready when the craving hits.</p>
+        <p class="hero__lede measure">Freshly made waffles layered with chocolate, fruit and crunch—ready when the craving hits.</p>
         <div class="hero__actions">
           <a class="btn btn--accent" href="#menu">Explore the menu</a>
-          <a class="btn btn--ghost" id="heroDirections" href="https://www.google.com/maps/search/?api=1&amp;query=The+Kolhapuri+Waffle%2C+KSBP+Nature+Park%2C+Karveer%2C+Kolhapur%2C+Maharashtra+416004" target="_blank" rel="noopener noreferrer">Get directions</a>
+          <a class="btn btn--onvideo" id="heroDirections" href="https://www.google.com/maps/search/?api=1&amp;query=The+Kolhapuri+Waffle%2C+KSBP+Nature+Park%2C+Karveer%2C+Kolhapur%2C+Maharashtra+416004" target="_blank" rel="noopener noreferrer">Get directions</a>
         </div>
       </div>
-      <div class="hero__media">
-        <div class="hero__frame" id="heroFrame">
-          <picture>
-            <source srcset="assets/images/hero.webp" type="image/webp">
-            <img src="assets/images/hero.jpg" width="1066" height="1600" alt="Overhead close-up of a fresh waffle on the iron, finished with almond slices and white chocolate drizzle." fetchpriority="high" decoding="async">
-          </picture>
-          <div class="hero__mask" id="heroMask" aria-hidden="true"></div>
-        </div>
+    </div>
+  </section>
+
+  <!-- ===================== CRAVING CYCLE ===================== -->
+  <section class="craving" id="craving" aria-label="Flavours">
+    <div class="craving__stanza" data-craving>
+      <div class="wrap craving__row">
+        <p class="craving__phrase">Dark. Milk. White.<br>Triple, if you're serious.</p>
       </div>
+      <img class="craving__peek" src="assets/images/sig-triple-choc.webp" alt="" aria-hidden="true" loading="lazy" width="843" height="1054">
+    </div>
+    <div class="craving__stanza craving__stanza--left" data-craving>
+      <div class="wrap craving__row">
+        <p class="craving__phrase">Oreo. Kitkat. Biscoff.<br>Cookies and crunch, fully loaded.</p>
+      </div>
+      <img class="craving__peek" src="assets/images/sig-kitkat.webp" alt="" aria-hidden="true" loading="lazy" width="853" height="1280">
+    </div>
+    <div class="craving__stanza" data-craving>
+      <div class="wrap craving__row">
+        <p class="craving__phrase">Almond. Pistachio. Kunafa.<br>The Kolhapuri Special, obviously.</p>
+      </div>
+      <img class="craving__peek" src="assets/images/sig-pistachio-kunafa.webp" alt="" aria-hidden="true" loading="lazy" width="843" height="1054">
     </div>
   </section>
 
@@ -740,23 +836,66 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
     </div>
   </section>
 
-  <!-- ===================== ABOUT ===================== -->
+  <!-- ===================== ABOUT / WAFFLE PRESS ===================== -->
   <section class="about" id="about">
     <div class="wrap about__grid">
-      <figure class="about__figure" id="aboutFigure">
-        <picture>
-          <source srcset="assets/images/about.webp" type="image/webp">
-          <img src="assets/images/about.jpg" width="1000" height="1500" alt="A hand holding a Kolhapuri Waffle wrap topped with blue frosting and chocolate crumble, inside the shop." loading="lazy" decoding="async">
-        </picture>
-      </figure>
+      <div class="about__media">
+        <div class="about__figure--video" data-video-region>
+          <img class="about__poster" src="assets/decorative/waffle-batter-pour-poster.webp" width="1920" height="1080" alt="Waffle batter being poured into a hot waffle iron." loading="lazy" decoding="async">
+          <video class="about__video" id="processVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source data-src="assets/decorative/waffle-batter-pour.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figure class="about__detail" id="aboutDetail">
+          <picture>
+            <source srcset="assets/images/about.webp" type="image/webp">
+            <img src="assets/images/about.jpg" width="1000" height="1500" alt="A hand holding a Kolhapuri Waffle wrap topped with blue frosting and chocolate crumble, inside the shop." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
       <div class="about__copy">
-        <p class="eyebrow">Our Story</p>
+        <p class="eyebrow">Our Story — The Waffle Press</p>
         <h2>Made in Kolhapur, made for cravings.</h2>
         <p class="lede measure">Founded by two brothers, The Kolhapuri Waffle began with a simple mission: serve freshly baked, premium-quality waffles with unmatched taste and authenticity.</p>
         <p class="measure">What started as a passion project has, over three years, grown into a fast-growing dessert brand loved by customers. Quality sits at the centre of that growth: every waffle is 100% oil-free and made strictly with pure fresh milk—no milk powder, no artificial shortcuts.</p>
         <p class="measure">Rather than buying a commercial mixture, the signature waffle premix is prepared completely in-house, to keep the flavour consistent in every bite. Today the brand operates seven active outlets—five company-owned and two franchises—and continues to welcome new franchise partners as it grows.</p>
         <blockquote class="pull-quote">"100% Oil-Free waffles made strictly with 100% pure fresh milk."</blockquote>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section class="gallery" id="gallery">
+    <div class="wrap gallery__head">
+      <p class="eyebrow">Follow The Craving</p>
+      <h2>Straight from the counter.</h2>
+      <p class="lede measure">A few of the ones people keep coming back for.</p>
+    </div>
+    <div class="gallery__board" id="galleryBoard">
+      <figure class="gallery__card" style="--r:-6deg;--x:2%;--y:4%;">
+        <img src="assets/images/sig-oreo.jpg" width="853" height="1280" alt="Oreo Waffle" loading="lazy">
+        <figcaption>Oreo Waffle</figcaption>
+      </figure>
+      <figure class="gallery__card" style="--r:4deg;--x:24%;--y:32%;">
+        <img src="assets/images/sig-kitkat.jpg" width="853" height="1280" alt="Kitkat Waffle" loading="lazy">
+        <figcaption>Kitkat Waffle</figcaption>
+      </figure>
+      <figure class="gallery__card" style="--r:-3deg;--x:46%;--y:2%;">
+        <img src="assets/images/sig-choc-overload.jpg" width="996" height="902" alt="Chocolate Overload" loading="lazy">
+        <figcaption>Chocolate Overload</figcaption>
+      </figure>
+      <figure class="gallery__card" style="--r:5deg;--x:66%;--y:30%;">
+        <img src="assets/images/sig-pistachio-kunafa.jpg" width="843" height="1054" alt="Pistachio Kunafa Waffle" loading="lazy">
+        <figcaption>Pistachio Kunafa</figcaption>
+      </figure>
+      <figure class="gallery__card" style="--r:-5deg;--x:80%;--y:6%;">
+        <img src="assets/images/sig-almond.jpg" width="843" height="1054" alt="Crunchy Almond Waffle" loading="lazy">
+        <figcaption>Crunchy Almond</figcaption>
+      </figure>
+    </div>
+    <p class="gallery__hint" id="galleryHint">Drag the photos around.</p>
+    <div class="gallery__cta">
+      <a class="btn btn--ghost" href="https://www.instagram.com/kolhapuri_waffle/" target="_blank" rel="noopener noreferrer">@kolhapuri_waffle</a>
     </div>
   </section>
 
@@ -789,7 +928,7 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <a class="brand" href="#top" aria-label="The Kolhapuri Waffle — home">
-      <img class="brand__logo" src="assets/images/logo.png" alt="The Kolhapuri Waffle" width="313" height="320">
+      <img class="brand__logo" src="assets/brand/kolhapuri-waffle-logo.svg" alt="The Kolhapuri Waffle" width="313" height="320">
     </a>
     <p class="site-footer__tagline">Fresh waffle cravings, served in Kolhapur.</p>
     <nav aria-label="Footer">
@@ -824,6 +963,17 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
 
   function prefersReducedMotion(){
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function saveData(){
+    return !!(navigator.connection && navigator.connection.saveData);
+  }
+  function whenIdle(fn){
+    function schedule(){
+      if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 1500 });
+      else setTimeout(fn, 300);
+    }
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
   }
 
   /* ---------------- Mobile navigation ---------------- */
@@ -873,34 +1023,79 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
   /* ---------------- Hero reveal ---------------- */
   function initHeroReveal(){
     var hero = document.querySelector(".hero");
-    var mask = document.getElementById("heroMask");
-    if (!hero || !mask) return;
-
-    var cols = 5, rows = 5;
-    var cells = [];
-    for (var r = 0; r < rows; r++){
-      for (var c = 0; c < cols; c++){
-        var cell = document.createElement("div");
-        cell.className = "wcell";
-        var dist = Math.hypot(r - (rows - 1) / 2, c - (cols - 1) / 2);
-        cell.style.transitionDelay = (dist * 55) + "ms";
-        mask.appendChild(cell);
-        cells.push(cell);
-      }
-    }
-
+    if (!hero) return;
     if (prefersReducedMotion()){
       hero.classList.add("hero--revealed");
-      mask.classList.add("is-revealed");
       return;
     }
-
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
         hero.classList.add("hero--revealed");
-        mask.classList.add("is-revealed");
       });
     });
+  }
+
+  /* ---------------- Lazy decorative video (hero + process) ---------------- */
+  function setupLazyVideo(video, opts){
+    if (!video || prefersReducedMotion() || saveData()) return;
+    opts = opts || {};
+    var loaded = false;
+
+    function load(){
+      if (loaded) return;
+      var source = video.querySelector("source[data-src]");
+      if (source){
+        source.src = source.getAttribute("data-src");
+        video.load();
+      }
+      loaded = true;
+    }
+    function play(){
+      load();
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+      video.classList.add("is-active");
+    }
+    function pause(){ video.pause(); }
+
+    var region = video.closest("[data-video-region]") || video;
+    if (!("IntersectionObserver" in window)){
+      if (opts.eager) whenIdle(play);
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) play(); else pause();
+      });
+    }, { threshold: .25 });
+
+    if (opts.eager){
+      whenIdle(function(){ observer.observe(region); });
+    } else {
+      observer.observe(region);
+    }
+  }
+
+  function initHeroMedia(){
+    setupLazyVideo(document.getElementById("heroVideo"), { eager: true });
+  }
+  function initProcessMedia(){
+    setupLazyVideo(document.getElementById("processVideo"), { eager: false });
+  }
+
+  /* ---------------- Craving cycle reveal ---------------- */
+  function initCravingCycle(){
+    var stanzas = document.querySelectorAll(".craving__stanza[data-craving]");
+    if (!stanzas.length || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .35 });
+    stanzas.forEach(function(s){ observer.observe(s); });
   }
 
   /* ---------------- Scroll progress (syrup line) ---------------- */
@@ -1099,12 +1294,20 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
     sections.forEach(function(s){ observer.observe(s); });
   }
 
-  /* ---------------- About parallax ---------------- */
+  /* ---------------- About parallax + detail mask reveal ---------------- */
   function initAboutParallax(){
-    if (prefersReducedMotion()) return;
     var section = document.getElementById("about");
-    var figure = document.getElementById("aboutFigure");
-    if (!section || !figure || !("IntersectionObserver" in window)) return;
+    var detail = document.getElementById("aboutDetail");
+    if (!section || !detail || !("IntersectionObserver" in window)) return;
+
+    var media = document.querySelector(".about__media");
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting){
+        detail.classList.add("is-revealed");
+      }
+    }, { threshold: .35 }).observe(media || detail);
+
+    if (prefersReducedMotion()) return;
 
     var active = false;
     var ticking = false;
@@ -1129,6 +1332,56 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
     }, { threshold: 0 }).observe(section);
 
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------------- Photo collage drag ---------------- */
+  function initPhotoCollage(){
+    var board = document.getElementById("galleryBoard");
+    if (!board) return;
+    var wired = false;
+
+    function maybeWire(){
+      if (wired) return;
+      if (window.matchMedia("(min-width: 768px)").matches){
+        wired = true;
+        wirePhotoCollage(board);
+      }
+    }
+
+    whenIdle(maybeWire);
+    window.addEventListener("resize", maybeWire);
+  }
+
+  function wirePhotoCollage(board){
+    var cards = board.querySelectorAll(".gallery__card");
+    cards.forEach(function(card){
+      var state = { dx: 0, dy: 0, dragging: false, startX: 0, startY: 0 };
+
+      card.addEventListener("pointerdown", function(e){
+        if (e.pointerType === "touch") return;
+        state.dragging = true;
+        state.startX = e.clientX - state.dx;
+        state.startY = e.clientY - state.dy;
+        card.classList.add("is-dragging");
+        card.style.touchAction = "none";
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      card.addEventListener("pointermove", function(e){
+        if (!state.dragging) return;
+        var boardRect = board.getBoundingClientRect();
+        var maxX = boardRect.width * 0.55;
+        var maxY = boardRect.height * 0.55;
+        state.dx = Math.max(-maxX, Math.min(maxX, e.clientX - state.startX));
+        state.dy = Math.max(-maxY, Math.min(maxY, e.clientY - state.startY));
+        card.style.transform = "rotate(var(--r)) translate(" + state.dx.toFixed(1) + "px," + state.dy.toFixed(1) + "px)";
+      });
+      function endDrag(){
+        state.dragging = false;
+        card.classList.remove("is-dragging");
+      }
+      card.addEventListener("pointerup", endDrag);
+      card.addEventListener("pointercancel", endDrag);
+    });
   }
 
   /* ---------------- Magnetic CTA ---------------- */
@@ -1168,11 +1421,15 @@ html.js .hero__mask.is-revealed .wcell{opacity:0;transform:scale(.55);}
   function init(){
     initMobileNavigation();
     initHeroReveal();
+    initHeroMedia();
+    initCravingCycle();
     initScrollProgress();
     initSignatureStory();
     initMenuFilters();
     initSectionNavigation();
     initAboutParallax();
+    initProcessMedia();
+    initPhotoCollage();
     initMagneticCTA();
     initCurrentYear();
     initBusinessData();
